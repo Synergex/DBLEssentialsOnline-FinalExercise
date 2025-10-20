@@ -8,6 +8,10 @@ main Orders
 	.include "HEADER" REPOSITORY, record="header"
 	.include "DETAIL" REPOSITORY, structure="strDetail"
 
+	record 
+		temp_a ,a10
+		endrecord
+
 	record
 		system_date		,a20
 		year			,d4 @system_date
@@ -30,6 +34,19 @@ main Orders
 		count           ,i4,0       ;Number of detail records currently in dynamic memory
 		max             ,i4,3       ;Maximum detail records currently supported
 	endrecord
+
+
+	record 
+
+		display_date ,a10
+
+		disp_year ,a4 @display_date
+		disp_month ,a2 @display_date+5
+		disp_day ,a2 @display_date+8
+
+
+		endrecord
+
 
 proc
 
@@ -283,7 +300,19 @@ View_order,
 			data keyPressed, a1
 
 			xcall display_text(header_id,4,20,oh_customer)
-			xcall display_text(header_id,5,20,^a(oh_date))
+			
+			temp_a = oh_date , "XXXX/XX/XX"
+
+			display_date = temp_a
+
+;			xcall display_text(header_id,5,20,^a(oh_date))
+			xcall display_text(header_id,5,20,disp_month + "/" + disp_day + "/" + disp_year)
+		
+			
+
+
+			
+
 			xcall display_text(header_id,5,30,"(mm/dd/yyyy)")
 			xcall display_text(header_id,6,20,oh_contact)
 			xcall display_text(header_id,7,20,^a(oh_salesrep))
