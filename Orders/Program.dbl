@@ -231,9 +231,7 @@ Order_detail,
 	begin
 
 		incr count
-		
-		;Check if we need to extend dynamic memory
-		
+				
 		if (count.gt.max) 
 			begin
 			call extend_dynamic_memory
@@ -307,11 +305,7 @@ View_order,
 
 ;			xcall display_text(header_id,5,20,^a(oh_date))
 			xcall display_text(header_id,5,20,disp_month + "/" + disp_day + "/" + disp_year)
-		
-			
-
-
-			
+					
 
 			xcall display_text(header_id,5,30,"(mm/dd/yyyy)")
 			xcall display_text(header_id,6,20,oh_contact)
